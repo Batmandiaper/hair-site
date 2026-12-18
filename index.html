@@ -20,10 +20,6 @@ p{margin:0 0 12px;font-size:15px}
 .go{width:100%;padding:13px 14px;border:0;border-radius:12px;background:#c95b82;color:#fff;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
 .back{margin-top:14px;padding:9px 12px;border:1px solid #e6b5c7;border-radius:10px;background:#f7dce6;color:#3b232d;font-size:14px;font-weight:700;cursor:pointer}
 .note{padding:10px 12px;border-radius:10px;background:#fceaf1;font-size:14px;margin:10px 0}
-img{width:100%;height:auto;border-radius:10px;display:none;margin:0 0 10px}
-img.show{display:block}
-.btn{display:inline-block;padding:8px 12px;margin:0 0 12px;background:#f7dce6;border:1px solid #e6b5c7;border-radius:8px;font-size:14px;color:#3b232d;cursor:pointer}
-.btn input{display:none}
 ol,ul{margin:0;padding-left:20px}
 li{margin:7px 0;font-size:15px}
 footer{text-align:center;margin-top:18px;color:#7a5363;font-size:14px}
@@ -42,7 +38,7 @@ footer{text-align:center;margin-top:18px;color:#7a5363;font-size:14px}
 
 <section class="on">
 <h2>Добро пожаловать</h2>
-<p>Здесь собраны две несложные техники женской стрижки и пошаговая схема бережного осветления волос дома. Всё расписано простыми шагами, а в каждом разделе можно добавить своё фото из галереи.</p>
+<p>Здесь собраны две несложные техники женской стрижки и пошаговая схема бережного осветления волос дома. Всё расписано простыми шагами.</p>
 <div class="note"><b>Перед началом подготовьте:</b> острые ножницы, расчёску, резинки, заколки, зеркало и хорошее освещение.</div>
 <ul>
 <li><b>Ровный срез</b> — освежить кончики по прямой линии (15–20 минут).</li>
@@ -58,8 +54,6 @@ footer{text-align:center;margin-top:18px;color:#7a5363;font-size:14px}
 
 <section>
 <h2>1. Ровный срез</h2>
-<img id="p1" alt="Ровный срез">
-<label class="btn">Выбрать фото из галереи<input type="file" accept="image/*" onchange="put(this,'p1')"></label>
 <ol>
 <li>Сбрызните чистые волосы водой и прочешите от концов к корням.</li>
 <li>Проведите ровный пробор по центру от лба до середины шеи.</li>
@@ -73,8 +67,6 @@ footer{text-align:center;margin-top:18px;color:#7a5363;font-size:14px}
 
 <section>
 <h2>2. Лесенка у лица</h2>
-<img id="p2" alt="Лесенка у лица">
-<label class="btn">Выбрать фото из галереи<input type="file" accept="image/*" onchange="put(this,'p2')"></label>
 <ol>
 <li>На сухих волосах отделите треугольную зону у лица от пробора к вискам.</li>
 <li>Остальные волосы уберите назад и закрепите заколкой.</li>
@@ -88,8 +80,6 @@ footer{text-align:center;margin-top:18px;color:#7a5363;font-size:14px}
 
 <section>
 <h2>3. Осветление волос</h2>
-<img id="p3" alt="Осветление волос">
-<label class="btn">Выбрать фото из галереи<input type="file" accept="image/*" onchange="put(this,'p3')"></label>
 <ol>
 <li>За 48 часов сделайте тест на аллергию и осветлите одну тонкую прядь снизу.</li>
 <li>Разделите сухие немытые волосы на 4 сектора и закрепите пластиковыми заколками.</li>
@@ -108,24 +98,6 @@ function openTab(n){
   document.querySelectorAll('section').forEach(function(s,i){s.classList.toggle('on',i===n);});
   window.scrollTo(0,0);
 }
-function put(inp,id){
-  var f=inp.files[0];
-  if(!f)return;
-  var r=new FileReader();
-  r.onload=function(){
-    var im=document.getElementById(id);
-    im.src=r.result;
-    im.className='show';
-    try{localStorage.setItem(id,r.result);}catch(e){}
-  };
-  r.readAsDataURL(f);
-}
-['p1','p2','p3'].forEach(function(id){
-  try{
-    var s=localStorage.getItem(id);
-    if(s){var im=document.getElementById(id);im.src=s;im.className='show';}
-  }catch(e){}
-});
 </script>
 </body>
-  </html>
+</html>
